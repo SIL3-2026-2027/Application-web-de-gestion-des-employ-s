@@ -195,7 +195,7 @@ function CompanyDocumentsAdmin() {
               <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
                 <FileIcon mime={d.mime_type} />
                 <div className="min-w-0 flex-1">
-                  <a href={d.url} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
+                  <a href={d.url} target="_blank" rel="noopener" className="font-medium text-brand-700 hover:underline">
                     {d.title}
                   </a>
                   <div className="text-xs text-slate-400">Publié le {formatDate(d.created_at.slice(0, 10))}</div>

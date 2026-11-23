@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        // Pas de page de connexion côté serveur : un visiteur non connecté reçoit une 401 sur l'API.
+        $middleware->redirectGuestsTo(fn ($request) => $request->is('api/*') ? null : '/connexion');
         $middleware->alias([
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
         ]);

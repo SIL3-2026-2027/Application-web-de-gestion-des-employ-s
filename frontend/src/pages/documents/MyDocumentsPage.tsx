@@ -35,7 +35,7 @@ export function CompanyDocuments() {
         <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
           <FileIcon mime={d.mime_type} />
           <div className="min-w-0 flex-1">
-            <a href={d.url} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
+            <a href={d.url} target="_blank" rel="noopener" className="font-medium text-brand-700 hover:underline">
               {d.title}
             </a>
             {d.description && <div className="text-xs text-slate-500">{d.description}</div>}
@@ -137,7 +137,7 @@ export default function MyDocumentsPage() {
                       </span>
                       <span className="flex items-center gap-2">
                         {r.document && (
-                          <a href={r.document.url} target="_blank" rel="noreferrer" className="text-brand-700 hover:underline">
+                          <a href={r.document.url} target="_blank" rel="noopener" className="text-brand-700 hover:underline">
                             Ouvrir
                           </a>
                         )}
